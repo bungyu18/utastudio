@@ -1,0 +1,176 @@
+/**
+ * UTA Studio - Master Stylesheet
+ * Update: Partner Ticker Animation & Ultra-Wide Layout
+ */
+
+/* 1. Dasar & Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #0a0a0a;
+    --accent-main: #fbbf24; /* Amber-500 */
+    --transition-hq: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-primary);
+    color: #ffffff;
+    overflow-x: hidden;
+    line-height: 1.7;
+}
+
+.font-display {
+    font-family: 'Syne', sans-serif;
+    text-transform: uppercase;
+}
+
+/* 2. Sistem Tipografi (Elegant Scale) */
+h1 {
+    font-size: clamp(2rem, 6vw, 4.5rem) !important;
+    line-height: 1 !important;
+    letter-spacing: -0.03em !important;
+    font-weight: 800;
+}
+
+h2 {
+    font-size: clamp(1.5rem, 4vw, 2.8rem) !important;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+p {
+    font-size: clamp(0.85rem, 1vw, 1.05rem) !important;
+    color: rgba(255, 255, 255, 0.5);
+    max-width: 650px;
+}
+
+.gradient-text {
+    background: linear-gradient(to right, #fbbf24, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* 3. Sistem Layout (Wide Space) */
+.max-w-\[1400px\] {
+    max-width: 1400px !important;
+    padding-left: 8% !important;
+    padding-right: 8% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* 4. Navigasi & Glass Effect */
+#navbar {
+    z-index: 999999 !important; 
+    pointer-events: auto !important;
+    position: fixed !important;
+    top: 0;
+    width: 100%;
+    isolation: isolate;
+}
+
+.navbar-glass {
+    background: rgba(10, 10, 10, 0.8) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.nav-link {
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.3em !important;
+}
+
+/* 5. Animasi Partner Ticker */
+@keyframes infinite-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.animate-infinite-scroll {
+    animation: infinite-scroll 25s linear infinite;
+}
+
+/* Memberikan jeda saat hover agar user bisa melihat logo lebih jelas */
+.animate-infinite-scroll:hover {
+    animation-play-state: paused;
+}
+
+/* 6. Komponen Tombol */
+.btn-primary, .btn-contact {
+    background: var(--accent-main) !important;
+    color: #000 !important;
+    padding: 0.8rem 1.8rem !important;
+    font-size: 10px !important;
+    font-weight: 900;
+    letter-spacing: 0.2em;
+    border-radius: 100px !important;
+    transition: var(--transition-hq);
+}
+
+.btn-primary:hover {
+    background: #ffffff !important;
+    transform: translateY(-2px);
+}
+
+/* 7. Elemen Dekoratif & Proteksi Klik */
+.dot-pattern, 
+.bg-grid-pattern, 
+[class*="blur-"], 
+section[class*="relative"] > div[class*="absolute"] {
+    pointer-events: none !important;
+    z-index: -10 !important;
+}
+
+/* 8. WhatsApp Float */
+.wa-float {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    z-index: 999998;
+    background-color: #25D366;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 15px 35px rgba(37, 211, 102, 0.2);
+    transition: var(--transition-hq);
+}
+
+/* 9. Animasi Reveal */
+.section-hidden { 
+    opacity: 0; 
+    transform: translateY(30px); 
+    transition: var(--transition-hq); 
+}
+
+.section-visible { 
+    opacity: 1 !important; 
+    transform: translateY(0) !important; 
+}
+
+/* 10. Responsivitas */
+@media (max-width: 768px) {
+    .max-w-\[1400px\] { 
+        padding-left: 6% !important; 
+        padding-right: 6% !important; 
+    }
+    h1 { font-size: 2.5rem !important; }
+    .animate-infinite-scroll { animation-duration: 15s; } /* Lebih cepat di layar kecil */
+}
+
+/* 11. Portfolio Hover */
+.project-card {
+    transition: var(--transition-hq);
+}
+.project-card:hover {
+    transform: translateY(-10px);
+}

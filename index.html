@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="UTA Studio - Creative Digital Agency di Tolitoli. Solusi desain grafis, arsitektur, dan pengembangan website premium.">
+    <title>UTA Studio | Creative Digital Agency</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Syne', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'infinite-scroll': 'infinite-scroll 20s linear infinite',
+                    },
+                    keyframes: {
+                        'infinite-scroll': {
+                            from: { transform: 'translateX(0)' },
+                            to: { transform: 'translateX(-50%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* --- Framework Animasi --- */
+        .section-hidden { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .section-visible { opacity: 1 !important; transform: translateY(0) !important; }
+        
+        .gradient-text {
+            background: linear-gradient(to right, #f59e0b, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- JURUS PAMUNGKAS FIX KLIK --- */
+        #navbar { 
+            z-index: 9999 !important; 
+            pointer-events: auto !important;
+        }
+
+        .nav-link, .btn-contact { 
+            position: relative; 
+            z-index: 10000 !important; 
+            cursor: pointer !important;
+            pointer-events: auto !important;
+        }
+
+        /* Dekorasi ini dibuat 'tembus' agar tidak mencuri klik mouse */
+        .blur-\[120px\], 
+        .bg-amber-500\/20,
+        .absolute.w-\[600px\] { 
+            pointer-events: none !important; 
+            z-index: -1 !important;
+        }
+    </style>
+</head>
+
+<body class="h-full bg-[#0a0a0a] text-white selection:bg-amber-500/30 overflow-x-hidden font-sans">
+
+    <nav id="navbar" class="fixed w-full transition-all duration-300 py-6 px-6">
+        <div class="max-w-[1400px] mx-auto flex justify-between items-center">
+            <a href="index.html" class="group flex items-center gap-2">
+                <span id="nav-logo" class="font-display font-black text-2xl italic tracking-tighter text-amber-500 group-hover:text-white transition-colors uppercase">UTA STUDIO.</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-10">
+                <a href="index.html" class="nav-link text-sm font-bold uppercase tracking-widest text-amber-500">Home</a>
+                <a href="portfolio.html" class="nav-link text-sm font-bold uppercase tracking-widest opacity-40 hover:opacity-100 transition-all">Portfolio</a>
+                <a href="services.html" class="nav-link text-sm font-bold uppercase tracking-widest opacity-40 hover:opacity-100 transition-all">Services</a>
+                <a href="about.html" class="nav-link text-sm font-bold uppercase tracking-widest opacity-40 hover:opacity-100 transition-all">About</a>
+                <a href="kontak.html" class="btn-contact bg-white text-black px-6 py-2 rounded-full text-xs font-black uppercase hover:bg-amber-500 transition-colors pointer-events-auto">Contact</a>
+            </div>
+
+            <button id="menu-btn" class="md:hidden text-white relative z-[10001]">
+                <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 z-[10002] bg-black translate-x-full transition-transform duration-500 flex flex-col justify-center items-center gap-8">
+        <button id="close-menu" class="absolute top-8 right-8 text-white">
+            <i data-lucide="x" class="w-10 h-10"></i>
+        </button>
+        <a href="index.html" class="text-4xl font-display font-black italic uppercase text-amber-500">Home</a>
+        <a href="portfolio.html" class="text-4xl font-display font-black italic uppercase hover:text-amber-500 transition-colors">Portfolio</a>
+        <a href="services.html" class="text-4xl font-display font-black italic uppercase hover:text-amber-500 transition-colors">Services</a>
+        <a href="about.html" class="text-4xl font-display font-black italic uppercase hover:text-amber-500 transition-colors">About</a>
+        <a href="kontak.html" class="text-4xl font-display font-black italic uppercase hover:text-amber-500 transition-colors">Contact</a>
+    </div>
+
+    <main>
+        <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+            <div class="absolute w-[600px] h-[600px] -top-20 -right-20 opacity-20 bg-amber-500/20 blur-[120px] rounded-full pointer-events-none"></div>
+            
+            <div class="relative z-10 max-w-[1400px] mx-auto px-6 text-center">
+                <div data-animate class="section-hidden">
+                    <div class="w-24 h-1 bg-amber-500 mx-auto mb-10"></div>
+                    <h1 class="font-display font-black text-6xl md:text-8xl lg:text-9xl leading-[0.9] tracking-tighter mb-10 uppercase italic">
+                        Digital <br> <span class="gradient-text not-italic uppercase">Excellence.</span>
+                    </h1>
+                    <p class="text-white/60 text-xl md:text-2xl max-w-4xl mx-auto mb-16 leading-relaxed font-medium">
+                        Solusi desain grafis premium, visualisasi arsitektur modern, dan pengembangan website dari <span class="text-white border-b border-amber-500/50">Tolitoli</span>.
+                    </p>
+                    <a href="portfolio.html" class="inline-block bg-amber-500 px-12 py-6 text-base text-black font-black tracking-widest uppercase hover:bg-white transition-all relative z-10"> 
+                        LIHAT KARYA ✧ 
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32 bg-black border-y border-white/5 relative">
+            <div class="max-w-[1400px] mx-auto px-6">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-12 text-center">
+                    <div data-animate class="section-hidden">
+                        <h2 class="font-display font-black text-6xl text-amber-500 mb-4 italic">100+</h2>
+                        <p class="text-[10px] tracking-[0.5em] uppercase font-black text-white/30">Proyek Selesai</p>
+                    </div>
+                    <div data-animate data-delay="0.1s" class="section-hidden">
+                        <h2 class="font-display font-black text-6xl text-amber-500 mb-4 italic">50+</h2>
+                        <p class="text-[10px] tracking-[0.5em] uppercase font-black text-white/30">Klien Puas</p>
+                    </div>
+                    <div data-animate data-delay="0.2s" class="section-hidden">
+                        <h2 class="font-display font-black text-6xl text-amber-500 mb-4 italic">5+</h2>
+                        <p class="text-[10px] tracking-[0.5em] uppercase font-black text-white/30">Tahun Ahli</p>
+                    </div>
+                    <div data-animate data-delay="0.3s" class="section-hidden">
+                        <h2 class="font-display font-black text-6xl text-amber-500 mb-4 italic">24/7</h2>
+                        <p class="text-[10px] tracking-[0.5em] uppercase font-black text-white/30">Konsultasi</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-[#0a0a0a]">
+            <div class="max-w-[1400px] mx-auto px-6">
+                <div data-animate class="section-hidden flex items-center gap-4 mb-8">
+                    <span class="text-[15px] font-black uppercase tracking-[0.4em] text-white/20">Strategic Partners</span>
+                    <div class="h-px flex-grow bg-white/5"></div>
+                </div>
+            </div>
+
+            <div class="py-10 bg-amber-500 overflow-hidden relative border-y border-black/5">
+                <div class="w-full flex">
+                    <div class="flex flex-none gap-32 items-center justify-center animate-infinite-scroll">
+                        <div class="text-black/80 hover:text-black transition-colors"><i data-lucide="shield-check" class="w-10 h-10 stroke-[1.5]"></i></div>
+                        <div class="text-black/80 hover:text-black transition-colors"><i data-lucide="graduation-cap" class="w-10 h-10 stroke-[1.5]"></i></div>
+                        <div class="text-black/80 hover:text-black transition-colors"><i data-lucide="layout" class="w-10 h-10 stroke-[1.5]"></i></div>
+                        <div class="text-black/80 hover:text-black transition-colors"><i data-lucide="truck" class="w-10 h-10 stroke-[1.5]"></i></div>
+                        <div class="text-black/80 hover:text-black transition-colors"><i data-lucide="globe" class="w-10 h-10 stroke-[1.5]"></i></div>
+                        <div class="text-black/80 hover:text-black transition-colors"><i data-lucide="zap" class="w-10 h-10 stroke-[1.5]"></i></div>
+                        <div class="text-black/80 hover:text-black transition-colors"><i data-lucide="briefcase" class="w-10 h-10 stroke-[1.5]"></i></div>
+
+                        <div class="text-black/80 hover:text-black transition-colors"><i data-lucide="shield-check" class="w-10 h-10 stroke-[1.5]"></i></div>
+                        <div class="text-black/80 hover:text-black transition-colors"><i data-lucide="graduation-cap" class="w-10 h-10 stroke-[1.5]"></i></div>
+                        <div class="text-black/80 hover:text-black transition-colors"><i data-lucide="layout" class="w-10 h-10 stroke-[1.5]"></i></div>
+                        <div class="text-black/80 hover:text-black transition-colors"><i data-lucide="truck" class="w-10 h-10 stroke-[1.5]"></i></div>
+                        <div class="text-black/80 hover:text-black transition-colors"><i data-lucide="globe" class="w-10 h-10 stroke-[1.5]"></i></div>
+                        <div class="text-black/80 hover:text-black transition-colors"><i data-lucide="zap" class="w-10 h-10 stroke-[1.5]"></i></div>
+                        <div class="text-black/80 hover:text-black transition-colors"><i data-lucide="briefcase" class="w-10 h-10 stroke-[1.5]"></i></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-40 bg-[#0a0a0a]">
+            <div class="max-w-[1400px] mx-auto px-6">
+                <div class="grid lg:grid-cols-3 gap-24 items-start">
+                    <div data-animate class="section-hidden">
+                        <h2 class="font-display font-black text-5xl mb-10 leading-none text-white uppercase italic">Layanan <br><span class="text-amber-500">Inti.</span></h2>
+                        <div class="w-20 h-1 bg-amber-500 mb-6"></div>
+                        <p class="text-white/40 text-xl uppercase tracking-widest font-black opacity-30 italic">Expertise UTA Studio ✧</p>
+                    </div>
+                    
+                    <div class="lg:col-span-2 grid sm:grid-cols-3 gap-16">
+                        <div class="group flex flex-col gap-8">
+                            <div class="w-20 h-20 rounded-[2rem] bg-white/5 flex items-center justify-center group-hover:bg-amber-500 transition-all border border-white/5">
+                                <i data-lucide="palette" class="text-amber-500 group-hover:text-black w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-bold text-xl uppercase tracking-widest italic text-white/80">Graphic Design</h3>
+                        </div>
+                        <div class="group flex flex-col gap-8">
+                            <div class="w-20 h-20 rounded-[2rem] bg-white/5 flex items-center justify-center group-hover:bg-amber-500 transition-all border border-white/5">
+                                <i data-lucide="building-2" class="text-amber-500 group-hover:text-black w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-bold text-xl uppercase tracking-widest italic text-white/80">Architecture</h3>
+                        </div>
+                        <div class="group flex flex-col gap-8">
+                            <div class="w-20 h-20 rounded-[2rem] bg-white/5 flex items-center justify-center group-hover:bg-amber-500 transition-all border border-white/5">
+                                <i data-lucide="code" class="text-amber-500 group-hover:text-black w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-bold text-xl uppercase tracking-widest italic text-white/80">Web Tech</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio-preview" class="py-40 bg-black">
+            <div class="max-w-[1400px] mx-auto px-6">
+                <div data-animate class="section-hidden flex flex-col md:flex-row justify-between items-end gap-8 mb-24">
+                    <div>
+                        <div class="w-20 h-1 bg-amber-500 mb-8"></div>
+                        <h2 class="font-display font-black text-4xl md:text-5xl uppercase italic leading-none text-white">Karya <br><span class="text-amber-500">Pilihan.</span></h2>
+                    </div>
+                    <a href="portfolio.html" class="group flex items-center gap-4 text-[11px] font-black uppercase tracking-[0.3em] text-white/40 hover:text-amber-500 transition-all">
+                        Lihat Portofolio <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-2 transition-transform"></i>
+                    </a>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-12">
+                    <div class="project-card group" data-animate>
+                        <div class="aspect-square bg-[#0d0d0d] overflow-hidden rounded-[2rem] border border-white/5 relative">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700" alt="Architecture">
+                        </div>
+                        <div class="mt-8 flex justify-between items-start px-2">
+                            <div>
+                                <h3 class="font-display font-bold italic text-lg group-hover:text-amber-500 transition-colors uppercase">Modern Haven</h3>
+                                <p class="text-white/20 text-[9px] font-black uppercase tracking-[0.2em] mt-2">Architecture ✧ Tolitoli</p>
+                            </div>
+                            <a href="portfolio.html" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-amber-500 transition-all">
+                                <i data-lucide="plus" class="w-4 h-4 group-hover:text-black"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="project-card group" data-animate data-delay="0.1s">
+                        <div class="aspect-square bg-[#0d0d0d] overflow-hidden rounded-[2rem] border border-white/5 relative">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700" alt="Web Tech">
+                        </div>
+                        <div class="mt-8 flex justify-between items-start px-2">
+                            <div>
+                                <h3 class="font-display font-bold italic text-lg group-hover:text-amber-500 transition-colors uppercase">Digital Portal</h3>
+                                <p class="text-white/20 text-[9px] font-black uppercase tracking-[0.2em] mt-2">Web Tech ✧ Development</p>
+                            </div>
+                            <a href="portfolio.html" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-amber-500 transition-all">
+                                <i data-lucide="plus" class="w-4 h-4 group-hover:text-black"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="project-card group" data-animate data-delay="0.2s">
+                        <div class="aspect-square bg-[#0d0d0d] overflow-hidden rounded-[2rem] border border-white/5 relative">
+                            <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700" alt="Graphics">
+                        </div>
+                        <div class="mt-8 flex justify-between items-start px-2">
+                            <div>
+                                <h3 class="font-display font-bold italic text-lg group-hover:text-amber-500 transition-colors uppercase">Identity System</h3>
+                                <p class="text-white/20 text-[9px] font-black uppercase tracking-[0.2em] mt-2">Graphic ✧ Branding</p>
+                            </div>
+                            <a href="portfolio.html" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-amber-500 transition-all">
+                                <i data-lucide="plus" class="w-4 h-4 group-hover:text-black"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="py-40 bg-[#0a0a0a] border-t border-white/5">
+            <div class="max-w-[1400px] mx-auto px-6">
+                <div data-animate class="section-hidden text-center mb-24">
+                    <div class="w-16 h-1 bg-amber-500 mx-auto mb-8"></div>
+                    <h2 class="font-display font-black text-4xl md:text-5xl uppercase italic leading-none mb-6 text-white">Investasi <br><span class="text-amber-500">Kreatif.</span></h2>
+                    <p class="text-white/40 mx-auto font-medium">Penawaran harga transparan untuk hasil karya kualitas premium.</p>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-10">
+                    <div data-animate class="section-hidden group bg-white/[0.02] border border-white/5 p-12 rounded-[2.5rem] hover:border-amber-500/30 transition-all duration-500">
+                        <div class="flex justify-between items-start mb-12">
+                            <i data-lucide="building-2" class="text-amber-500 w-10 h-10"></i>
+                            <span class="text-[10px] font-black text-white/20 uppercase tracking-[0.3em]">Start From</span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl mb-2 italic uppercase">Architecture</h3>
+                        <div class="flex items-baseline gap-2 mb-8">
+                            <span class="text-amber-500 font-display font-black text-4xl">IDR 2.5jt</span>
+                            <span class="text-white/20 text-xs font-bold uppercase">/ Proyek</span>
+                        </div>
+                        <ul class="space-y-4 mb-12">
+                            <li class="flex items-center gap-3 text-xs font-bold text-white/40 uppercase tracking-widest"><i data-lucide="check" class="w-4 h-4 text-amber-500"></i> Desain Interior/Eksterior</li>
+                            <li class="flex items-center gap-3 text-xs font-bold text-white/40 uppercase tracking-widest"><i data-lucide="check" class="w-4 h-4 text-amber-500"></i> Render Fotorealistik</li>
+                            <li class="flex items-center gap-3 text-xs font-bold text-white/40 uppercase tracking-widest"><i data-lucide="check" class="w-4 h-4 text-amber-500"></i> Revisi Terbatas</li>
+                        </ul>
+                        <a href="kontak.html" class="inline-block w-full text-center py-4 rounded-full border border-white/10 text-[10px] font-black uppercase tracking-[0.2em] group-hover:bg-amber-500 group-hover:text-black group-hover:border-amber-500 transition-all">Konsultasi Sekarang</a>
+                    </div>
+
+                    <div data-animate data-delay="0.1s" class="section-hidden group bg-white/[0.03] border border-amber-500/20 p-12 rounded-[2.5rem] relative overflow-hidden transition-all duration-500">
+                        <div class="absolute top-0 right-0 bg-amber-500 text-black text-[9px] font-black px-6 py-2 uppercase tracking-widest rounded-bl-2xl">Terpopuler</div>
+                        <div class="flex justify-between items-start mb-12">
+                            <i data-lucide="code" class="text-amber-500 w-10 h-10"></i>
+                            <span class="text-[10px] font-black text-white/20 uppercase tracking-[0.3em]">Start From</span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl mb-2 italic uppercase">Web Technology</h3>
+                        <div class="flex items-baseline gap-2 mb-8">
+                            <span class="text-amber-500 font-display font-black text-4xl">IDR 3.5jt</span>
+                            <span class="text-white/20 text-xs font-bold uppercase">/ Website</span>
+                        </div>
+                        <ul class="space-y-4 mb-12">
+                            <li class="flex items-center gap-3 text-xs font-bold text-white/40 uppercase tracking-widest"><i data-lucide="check" class="w-4 h-4 text-amber-500"></i> Custom Landing Page</li>
+                            <li class="flex items-center gap-3 text-xs font-bold text-white/40 uppercase tracking-widest"><i data-lucide="check" class="w-4 h-4 text-amber-500"></i> Mobile Responsive</li>
+                            <li class="flex items-center gap-3 text-xs font-bold text-white/40 uppercase tracking-widest"><i data-lucide="check" class="w-4 h-4 text-amber-500"></i> SEO Optimization</li>
+                        </ul>
+                        <a href="kontak.html" class="inline-block w-full text-center py-4 rounded-full bg-amber-500 text-black text-[10px] font-black uppercase tracking-[0.2em] hover:bg-white transition-all">Dapatkan Penawaran</a>
+                    </div>
+
+                    <div data-animate data-delay="0.2s" class="section-hidden group bg-white/[0.02] border border-white/5 p-12 rounded-[2.5rem] hover:border-amber-500/30 transition-all duration-500">
+                        <div class="flex justify-between items-start mb-12">
+                            <i data-lucide="palette" class="text-amber-500 w-10 h-10"></i>
+                            <span class="text-[10px] font-black text-white/20 uppercase tracking-[0.3em]">Start From</span>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl mb-2 italic uppercase">Graphic Design</h3>
+                        <div class="flex items-baseline gap-2 mb-8">
+                            <span class="text-amber-500 font-display font-black text-4xl">IDR 500k</span>
+                            <span class="text-white/20 text-xs font-bold uppercase">/ Brand</span>
+                        </div>
+                        <ul class="space-y-4 mb-12">
+                            <li class="flex items-center gap-3 text-xs font-bold text-white/40 uppercase tracking-widest"><i data-lucide="check" class="w-4 h-4 text-amber-500"></i> Logo Design System</li>
+                            <li class="flex items-center gap-3 text-xs font-bold text-white/40 uppercase tracking-widest"><i data-lucide="check" class="w-4 h-4 text-amber-500"></i> Social Media Kit</li>
+                            <li class="flex items-center gap-3 text-xs font-bold text-white/40 uppercase tracking-widest"><i data-lucide="check" class="w-4 h-4 text-amber-500"></i> Brand Guidelines</li>
+                        </ul>
+                        <a href="kontak.html" class="inline-block w-full text-center py-4 rounded-full border border-white/10 text-[10px] font-black uppercase tracking-[0.2em] group-hover:bg-amber-500 group-hover:text-black group-hover:border-amber-500 transition-all">Pesan Desain</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="py-40 bg-black border-t border-white/5">
+            <div class="max-w-[1400px] mx-auto px-6">
+                <div data-animate class="section-hidden mb-24">
+                    <div class="w-16 h-1 bg-amber-500 mb-8"></div>
+                    <h2 class="font-display font-black text-4xl md:text-5xl uppercase italic leading-none text-white">Suara <br><span class="text-amber-500">Klien.</span></h2>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div data-animate class="section-hidden bg-white/[0.02] border border-white/5 p-10 rounded-[2.5rem] relative">
+                        <i data-lucide="quote" class="text-amber-500/20 w-12 h-12 absolute top-8 right-8"></i>
+                        <p class="text-white/60 italic mb-10 leading-relaxed">"UTA Studio mengubah visi arsitektur kami menjadi visual yang sangat nyata. Luar biasa profesional dan tepat waktu."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center font-black text-amber-500 text-lg uppercase italic">A</div>
+                            <div>
+                                <h4 class="font-bold text-sm uppercase">Arif Ramadhan</h4>
+                                <p class="text-[9px] uppercase tracking-widest text-white/30">Developer Properti</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-animate data-delay="0.1s" class="section-hidden bg-white/[0.02] border border-white/5 p-10 rounded-[2.5rem] relative">
+                        <i data-lucide="quote" class="text-amber-500/20 w-12 h-12 absolute top-8 right-8"></i>
+                        <p class="text-white/60 italic mb-10 leading-relaxed">"Website sekolah kami sekarang jauh lebih modern dan mudah diakses. Tim IT sangat terbantu dengan sistem yang dibangun."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center font-black text-amber-500 text-lg uppercase italic">M</div>
+                            <div>
+                                <h4 class="font-bold text-sm uppercase">MTs DDI Baru</h4>
+                                <p class="text-[9px] uppercase tracking-widest text-white/30">Lembaga Pendidikan</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-animate data-delay="0.2s" class="section-hidden bg-white/[0.02] border border-white/5 p-10 rounded-[2.5rem] relative">
+                        <i data-lucide="quote" class="text-amber-500/20 w-12 h-12 absolute top-8 right-8"></i>
+                        <p class="text-white/60 italic mb-10 leading-relaxed">"Desain logo dan branding Layarmedia sangat berkarakter. Sangat merepresentasikan visi media masa kini."</p>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-full bg-amber-500/20 flex items-center justify-center font-black text-amber-500 text-lg uppercase italic">L</div>
+                            <div>
+                                <h4 class="font-bold text-sm uppercase">Layarmedia</h4>
+                                <p class="text-[9px] uppercase tracking-widest text-white/30">Media News</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-amber-500 py-12">
+        <div class="max-w-[1400px] mx-auto px-6">
+            <div class="flex flex-col lg:flex-row justify-between items-center gap-12">
+                
+                <div class="w-full lg:w-1/3 text-center lg:text-left">
+                    <h2 class="font-display font-black text-2xl italic tracking-tighter text-black uppercase mb-2">UTA STUDIO.</h2>
+                    <p class="text-black/60 text-[10px] font-black uppercase tracking-[0.3em]">Digital Excellence Agency</p>
+                </div>
+
+                <div class="w-full lg:w-1/3">
+                    <div class="flex justify-center items-center gap-8 md:gap-12">
+                        <a href="index.html" class="text-[10px] font-black uppercase tracking-[0.2em] text-black hover:opacity-50 transition-all">Home</a>
+                        <a href="portfolio.html" class="text-[10px] font-black uppercase tracking-[0.2em] text-black hover:opacity-50 transition-all">Work</a>
+                        <a href="services.html" class="text-[10px] font-black uppercase tracking-[0.2em] text-black hover:opacity-50 transition-all">Services</a>
+                        <a href="kontak.html" class="text-[10px] font-black uppercase tracking-[0.2em] text-black hover:opacity-50 transition-all">Contact</a>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-1/3 flex justify-center lg:justify-end items-center gap-8">
+                    <a href="mailto:hello@utastudio.com" class="text-[10px] font-black uppercase tracking-[0.2em] text-black border-b-2 border-black/20 pb-1 hover:border-black transition-all">hello@utastudio.com</a>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-black hover:opacity-50 transition-all"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-black hover:opacity-50 transition-all"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-black/10 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-[9px] font-black uppercase tracking-[0.2em] text-black/40">
+                    © 2026 UTA Studio. All rights reserved.
+                </p>
+                <p class="text-[9px] font-black uppercase tracking-[0.2em] text-black/40">
+                    Crafted in <span class="text-black/60">Tolitoli</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <a id="wa-float" href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="fixed bottom-8 right-8 z-[10000] bg-[#25D366] p-4 rounded-full shadow-lg hover:scale-110 transition-transform">
+        <svg viewBox="0 0 24 24" class="w-8 h-8 fill-white" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.94 3.659 1.437 5.634 1.437h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <script>
+        lucide.createIcons();
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-black/80', 'backdrop-blur-xl', 'py-4');
+                navbar.classList.remove('py-6');
+            } else {
+                navbar.classList.remove('bg-black/80', 'backdrop-blur-xl', 'py-4');
+                navbar.classList.add('py-6');
+            }
+        });
+
+        // Menu Toggle Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const closeMenu = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if(menuBtn) {
+            menuBtn.onclick = () => {
+                mobileMenu.classList.remove('translate-x-full');
+                document.body.style.overflow = 'hidden';
+            };
+        }
+
+        if(closeMenu) {
+            closeMenu.onclick = () => {
+                mobileMenu.classList.add('translate-x-full');
+                document.body.style.overflow = '';
+            };
+        }
+
+        // Intersection Observer for Scroll Animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('section-visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

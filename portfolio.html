@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio UTA Studio - Koleksi karya desain grafis, arsitektur, dan website terbaik dari Tolitoli.">
+    <title>Portfolio | UTA Studio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Syne', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .section-hidden { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .section-visible { opacity: 1 !important; transform: translateY(0) !important; }
+        
+        .gradient-text {
+            background: linear-gradient(to right, #f59e0b, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .project-card { transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        #navbar { z-index: 9999 !important; pointer-events: auto !important; }
+        .nav-link, .btn-contact, .portfolio-filter { position: relative; z-index: 10000 !important; cursor: pointer !important; }
+        .bg-grid-pattern, .blur-\[120px\] { pointer-events: none !important; z-index: -1 !important; }
+
+        /* Class untuk efek scroll agar sama dengan halaman lain */
+        .navbar-glass {
+            background: rgba(10, 10, 10, 0.8) !important;
+            backdrop-filter: blur(25px) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body class="h-full bg-[#0a0a0a] text-white selection:bg-amber-500/30 overflow-x-hidden font-sans">
+
+    <nav id="navbar" class="fixed w-full transition-all duration-300 py-6 px-6">
+        <div class="max-w-[1400px] mx-auto flex justify-between items-center">
+            <a href="index.html" class="group flex items-center gap-2">
+                <span class="font-display font-black text-2xl italic tracking-tighter text-amber-500 group-hover:text-white transition-colors uppercase">UTA STUDIO.</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-10">
+                <a href="index.html" class="nav-link text-sm font-bold uppercase tracking-widest opacity-40 hover:opacity-100 transition-all">Home</a>
+                <a href="portfolio.html" class="nav-link text-sm font-bold uppercase tracking-widest text-amber-500 border-b-2 border-amber-500 pb-1">Portfolio</a>
+                <a href="services.html" class="nav-link text-sm font-bold uppercase tracking-widest opacity-40 hover:opacity-100 transition-all">Services</a>
+                <a href="about.html" class="nav-link text-sm font-bold uppercase tracking-widest opacity-40 hover:opacity-100 transition-all">About</a>
+                <a href="kontak.html" class="btn-contact bg-white text-black px-6 py-2 rounded-full text-xs font-black uppercase hover:bg-amber-500 transition-colors pointer-events-auto">Contact</a>
+            </div>
+
+            <button id="menu-btn" class="md:hidden text-white relative z-[10001]">
+                <i data-lucide="menu" class="w-8 h-8"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="fixed inset-0 z-[10002] bg-black translate-x-full transition-transform duration-500 flex flex-col justify-center items-center gap-8">
+        <button id="close-menu" class="absolute top-8 right-8 text-white">
+            <i data-lucide="x" class="w-10 h-10"></i>
+        </button>
+        <a href="index.html" class="text-4xl font-display font-black italic uppercase opacity-40">Home</a>
+        <a href="portfolio.html" class="text-4xl font-display font-black italic uppercase text-amber-500">Portfolio</a>
+        <a href="services.html" class="text-4xl font-display font-black italic uppercase opacity-40">Services</a>
+        <a href="kontak.html" class="text-4xl font-display font-black italic uppercase opacity-40">Contact</a>
+    </div>
+
+    <main>
+        <section class="relative pt-64 pb-24 overflow-hidden bg-black border-b border-white/5">
+            <div class="absolute inset-0 opacity-[0.02] pointer-events-none bg-grid-pattern"></div>
+            <div class="max-w-[1400px] mx-auto px-6 relative z-10">
+                <div data-animate class="section-hidden flex flex-col md:flex-row justify-between items-end gap-12">
+                    <div>
+                        <div class="w-20 h-1 bg-amber-500 mb-8"></div>
+                        <span class="text-amber-500 font-black tracking-[0.5em] uppercase text-[11px] mb-4 block">Selected Works</span>
+                        <h1 class="font-display font-black text-6xl md:text-8xl leading-none tracking-tighter uppercase italic">Portfolio <br><span class="gradient-text not-italic uppercase">Karya.</span></h1>
+                    </div>
+                    <p class="text-white/30 max-w-sm text-lg tracking-wide italic leading-relaxed pb-4">
+                        Eksplorasi visual dan teknis dalam membangun identitas masa depan ✧
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-[1400px] mx-auto px-6 py-16">
+            <div data-animate class="section-hidden flex flex-wrap gap-4 border-b border-white/5 pb-12">
+                <button class="portfolio-filter active px-8 py-3 rounded-full bg-amber-500 text-black font-black text-[10px] tracking-[0.2em] uppercase transition-all" data-target="semua">Semua</button>
+                <button class="portfolio-filter px-8 py-3 rounded-full border border-white/10 text-white/40 font-black text-[10px] tracking-[0.2em] uppercase hover:border-amber-500 hover:text-white transition-all" data-target="arsitektur">Arsitektur</button>
+                <button class="portfolio-filter px-8 py-3 rounded-full border border-white/10 text-white/40 font-black text-[10px] tracking-[0.2em] uppercase hover:border-amber-500 hover:text-white transition-all" data-target="grafis">Grafis</button>
+                <button class="portfolio-filter px-8 py-3 rounded-full border border-white/10 text-white/40 font-black text-[10px] tracking-[0.2em] uppercase hover:border-amber-500 hover:text-white transition-all" data-target="website">Website</button>
+            </div>
+        </section>
+
+        <section class="max-w-[1400px] mx-auto px-6 pb-40">
+            <div id="portfolio-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-24">
+                
+                <div class="project-card group" data-category="arsitektur" data-animate>
+                    <div class="aspect-square bg-[#0d0d0d] overflow-hidden rounded-[2rem] border border-white/5 relative">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700" alt="Architecture">
+                    </div>
+                    <div class="mt-8 flex justify-between items-start px-2">
+                        <div>
+                            <h3 class="font-display font-bold italic text-xl group-hover:text-amber-500 transition-colors uppercase">Modern Haven</h3>
+                            <p class="text-white/30 text-[10px] font-black uppercase tracking-[0.2em] mt-2">Architecture 3D ✧ Tolitoli</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-amber-500 transition-all duration-500">
+                            <i data-lucide="arrow-up-right" class="w-5 h-5 group-hover:text-black"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card group" data-category="website" data-animate>
+                    <div class="aspect-square bg-[#0d0d0d] overflow-hidden rounded-[2rem] border border-white/5 relative">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700" alt="Web Tech">
+                    </div>
+                    <div class="mt-8 flex justify-between items-start px-2">
+                        <div>
+                            <h3 class="font-display font-bold italic text-xl group-hover:text-amber-500 transition-colors uppercase">DDI Digital Portal</h3>
+                            <p class="text-white/30 text-[10px] font-black uppercase tracking-[0.2em] mt-2">Web Tech ✧ Education</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-amber-500 transition-all">
+                            <i data-lucide="arrow-up-right" class="w-5 h-5 group-hover:text-black"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card group" data-category="grafis" data-animate>
+                    <div class="aspect-square bg-[#0d0d0d] overflow-hidden rounded-[2rem] border border-white/5 relative">
+                        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=1000&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-30 group-hover:opacity-80 group-hover:scale-105 transition-all duration-700" alt="Graphics">
+                    </div>
+                    <div class="mt-8 flex justify-between items-start px-2">
+                        <div>
+                            <h3 class="font-display font-bold italic text-xl group-hover:text-amber-500 transition-colors uppercase">Identity System</h3>
+                            <p class="text-white/30 text-[10px] font-black uppercase tracking-[0.2em] mt-2">Graphic Design ✧ Branding</p>
+                        </div>
+                        <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center group-hover:bg-amber-500 transition-all">
+                            <i data-lucide="arrow-up-right" class="w-5 h-5 group-hover:text-black"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-amber-500 py-12">
+        <div class="max-w-[1400px] mx-auto px-6">
+            <div class="flex flex-col lg:flex-row justify-between items-center gap-12">
+                
+                <div class="w-full lg:w-1/3 text-center lg:text-left">
+                    <h2 class="font-display font-black text-2xl italic tracking-tighter text-black uppercase mb-2">UTA STUDIO.</h2>
+                    <p class="text-black/60 text-[10px] font-black uppercase tracking-[0.3em]">Digital Excellence Agency</p>
+                </div>
+
+                <div class="w-full lg:w-1/3">
+                    <div class="flex justify-center items-center gap-8 md:gap-12">
+                        <a href="index.html" class="text-[10px] font-black uppercase tracking-[0.2em] text-black hover:opacity-50 transition-all">Home</a>
+                        <a href="portfolio.html" class="text-[10px] font-black uppercase tracking-[0.2em] text-black hover:opacity-50 transition-all">Work</a>
+                        <a href="services.html" class="text-[10px] font-black uppercase tracking-[0.2em] text-black hover:opacity-50 transition-all">Services</a>
+                        <a href="kontak.html" class="text-[10px] font-black uppercase tracking-[0.2em] text-black hover:opacity-50 transition-all">Contact</a>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-1/3 flex justify-center lg:justify-end items-center gap-8">
+                    <a href="mailto:hello@utastudio.com" class="text-[10px] font-black uppercase tracking-[0.2em] text-black border-b-2 border-black/20 pb-1 hover:border-black transition-all">hello@utastudio.com</a>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-black hover:opacity-50 transition-all"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="text-black hover:opacity-50 transition-all"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-black/10 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-[9px] font-black uppercase tracking-[0.2em] text-black/40">
+                    © 2026 UTA Studio. All rights reserved.
+                </p>
+                <p class="text-[9px] font-black uppercase tracking-[0.2em] text-black/40">
+                    Crafted in <span class="text-black/60">Tolitoli</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <a id="wa-float" href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="fixed bottom-8 right-8 z-[10000] bg-[#25D366] p-4 rounded-full shadow-lg hover:scale-110 transition-transform">
+        <svg viewBox="0 0 24 24" class="w-8 h-8 fill-white" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.94 3.659 1.437 5.634 1.437h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+
+    <script>
+        lucide.createIcons();
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-glass', 'py-4');
+                navbar.classList.remove('py-6');
+            } else {
+                navbar.classList.remove('navbar-glass', 'py-4');
+                navbar.classList.add('py-6');
+            }
+        });
+
+        const menuBtn = document.getElementById('menu-btn');
+        const closeMenu = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.onclick = () => { mobileMenu.classList.remove('translate-x-full'); document.body.style.overflow = 'hidden'; };
+        closeMenu.onclick = () => { mobileMenu.classList.add('translate-x-full'); document.body.style.overflow = ''; };
+
+        const filters = document.querySelectorAll('.portfolio-filter');
+        const cards = document.querySelectorAll('.project-card');
+        filters.forEach(filter => {
+            filter.onclick = () => {
+                filters.forEach(f => { f.classList.remove('bg-amber-500', 'text-black', 'active'); f.classList.add('border-white/10', 'text-white/40'); });
+                filter.classList.add('bg-amber-500', 'text-black', 'active'); filter.classList.remove('border-white/10', 'text-white/40');
+                const target = filter.getAttribute('data-target');
+                cards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    if (target === 'semua' || category === target) { card.style.display = 'block'; setTimeout(() => card.style.opacity = '1', 10);
+                    } else { card.style.opacity = '0'; setTimeout(() => card.style.display = 'none', 500); }
+                });
+            };
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('section-visible'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
